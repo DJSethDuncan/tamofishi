@@ -69,4 +69,9 @@ describe('exportTank in the browser', () => {
     expect(a.download).toBe('Tamofishi-reef.json')
     expect(a.click).toHaveBeenCalled()
   })
+
+  test('rejects instead of throwing when the download fails', async () => {
+    const { exportTank } = loadExport({}, { createElement: () => { throw new Error('no DOM') } })
+    await expect(exportTank('reef', [])).rejects.toThrow('no DOM')
+  })
 })

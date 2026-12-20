@@ -561,7 +561,10 @@ document.getElementById('clear').addEventListener('click', () => {
 document.getElementById('save-tank-btn').addEventListener('click', () => {
   const name = window.prompt('Name this save:', 'my-tank');
   if (name === null) return; // cancelled
-  exportTank(name, buildStateObject()).catch(() => window.alert('Could not save the tank file.'));
+  exportTank(name, buildStateObject()).catch((err) => {
+    console.error(err);
+    window.alert(`Could not save the tank file: ${err && err.message}`);
+  });
 });
 
 const loadTankInput = document.getElementById('load-tank-input');

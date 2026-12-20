@@ -21,11 +21,10 @@ const downloadTankFile = (fileName, json) => {
   URL.revokeObjectURL(url);
 };
 
-const exportTank = (name, data) => {
+const exportTank = async (name, data) => {
   const fileName = tankFileName(name);
   const json = JSON.stringify(data, null, 2);
   const cap = window.Capacitor;
   if (cap && cap.isNativePlatform && cap.isNativePlatform()) return shareTankFile(cap.Plugins, fileName, json);
   downloadTankFile(fileName, json);
-  return Promise.resolve();
 };
