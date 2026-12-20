@@ -561,14 +561,7 @@ document.getElementById('clear').addEventListener('click', () => {
 document.getElementById('save-tank-btn').addEventListener('click', () => {
   const name = window.prompt('Name this save:', 'my-tank');
   if (name === null) return; // cancelled
-  const safeName = name.trim() || 'my-tank';
-  const blob = new Blob([JSON.stringify(buildStateObject(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Tamofishi-${safeName}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  exportTank(name, buildStateObject()).catch(() => window.alert('Could not save the tank file.'));
 });
 
 const loadTankInput = document.getElementById('load-tank-input');
