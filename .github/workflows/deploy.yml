@@ -91,7 +91,8 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath $RUNNER_TEMP/Tamofishi.xcarchive \
-            CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER
+            CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER \
+            MARKETING_VERSION=${GITHUB_REF_NAME#v}
 
       - name: Export and upload to App Store Connect
         env:
@@ -177,6 +178,8 @@ jobs:
           } > release-notes.md
 
       - name: Create GitHub Release
-        run: gh release create "$GITHUB_REF_NAME" --notes-file release-notes.md
+        run: |
+          gh release edit "$GITHUB_REF_NAME" --notes-file release-notes.md \
+            || gh release create "$GITHUB_REF_NAME" --notes-file release-notes.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

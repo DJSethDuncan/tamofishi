@@ -20,20 +20,6 @@ if [ "$CURRENT_BRANCH" != "main" ]; then
   exit 1
 fi
 
-PBXPROJ="mobile/ios/App/App.xcodeproj/project.pbxproj"
-if [ ! -f "$PBXPROJ" ]; then
-  echo "Error: $PBXPROJ not found — run 'npx cap add ios' inside mobile/ first."
-  exit 1
-fi
-
-MARKETING_VERSION=$(grep -m1 MARKETING_VERSION "$PBXPROJ" | grep -o '[0-9][0-9.]*')
-TAG_VERSION=$(echo "$TAG" | sed 's/^v//')
-
-if [ "$MARKETING_VERSION" != "$TAG_VERSION" ]; then
-  echo "Error: tag is $TAG but MARKETING_VERSION in Xcode is $MARKETING_VERSION — update it in Xcode first."
-  exit 1
-fi
-
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "Error: uncommitted changes. Commit or stash them before deploying."
   exit 1

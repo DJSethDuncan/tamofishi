@@ -14,7 +14,6 @@
 
 The Capacitor mobile scaffold lives in `mobile/` on `main`. All game changes go in `src/`; never put game logic in `mobile/`.
 
-**Deploy workflow:**
-1. Bump `MARKETING_VERSION` in Xcode (`mobile/ios/App/App.xcodeproj`)
-2. Commit and push to `main`
-3. Run `./scripts/deploy.sh vX.Y` — validates version, tags, and pushes; CI builds and uploads to App Store Connect
+**Deploy workflow:** pushing a `vX.Y` tag on `main` triggers CI, which sets the app version from the tag, builds, and uploads to App Store Connect. Create the tag either way:
+- GitHub: Releases → Draft a new release → new tag `vX.Y` targeting `main` → Publish
+- Locally: `./scripts/deploy.sh vX.Y`
